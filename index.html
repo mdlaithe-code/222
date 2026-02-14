@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قمري 🌙</title>
+    <style>
+        body { 
+            font-family: 'Arial', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            background: #ffe6e6; 
+            overflow: hidden; 
+        }
+        #card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 20px; 
+            text-align: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            width: 90%; 
+            max-width: 400px; 
+            z-index: 10; 
+        }
+        .gif { 
+            max-width: 100%; 
+            height: auto; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+        }
+        .buttons { 
+            margin-top: 20px; 
+            position: relative; 
+            min-height: 150px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        button { 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: all 0.3s ease; 
+            font-size: 18px; 
+        }
+        #yesBtn { 
+            background: #ff4d88; 
+            color: white; 
+            z-index: 100; 
+            box-shadow: 0 4px 15px rgba(255, 77, 136, 0.3);
+        }
+        #noBtn { 
+            background: #666; 
+            color: white; 
+            position: relative;
+        }
+        .heart { 
+            position: fixed; 
+            pointer-events: none; 
+            animation: float 2.5s linear forwards; 
+            z-index: 1000; 
+        }
+        @keyframes float { 
+            0% { transform: translateY(0) rotate(0); opacity: 1; } 
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } 
+        }
+        .shake { animation: shake 0.3s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="card">
+  <img id="gif" class="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueW42bmZqZnd2bmZidXN6eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wzx8JrHna/giphy.gif" />
+  <h2 id="mainText" style="color: #d63384;">تصيرين الفالنتاين مالي؟ 🌹</h2>
+  <div class="buttons">
+    <button id="yesBtn">نعم</button>
+    <button id="noBtn">لا</button>
+  </div>
+</div>
+
+<script>
+  const noTexts = [
+    "لا",
+    "انتي متاكدة ؟؟",
+    "حبيبتي يمعودة",
+    "يمعوووووووووود",
+    "لا لا مستوينها اعرفج",
+    "اذا دستي هلمرا ازتني من فوك السطح"
+  ];
+
+  // الـ GIF الثاني (اندهاش/حزن) والـ GIF الأخير (فرحة جنونية)
+  const sadGifs = [
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueW42bmZqZnd2bmZidXN6eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/OPU6wzx8JrHna/giphy.gif",
+    "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueW42bmZqZnd2bmZidXN6eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26ufdipQqU2lhNA4g/giphy.gif", // GIF الثاني الجديد
+    "https://media.giphy.com/media/1BXa2alBjrCXC/giphy.gif",
+    "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+    "https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif",
+    "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif"
+  ];
+
+  const happyGif = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueW42bmZqZnd2bmZidXN6eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTfuxV6MHTpZS8/giphy.gif"; // GIF يغمى عليه من الفرح
+
+  let noCount = 0;
+  let yesSize = 20;
+
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const card = document.getElementById("card");
+  const gif = document.getElementById("gif");
+
+  function moveNoButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * (maxX - 20) + "px";
+    noBtn.style.top = Math.random() * (maxY - 20) + "px";
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "100vh";
+    heart.style.fontSize = (20 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2500);
+  }
+
+  noBtn.addEventListener("click", () => {
+    noBtn.classList.add("shake");
+    setTimeout(() => noBtn.classList.remove("shake"), 300);
+    moveNoButton();
+
+    if (noCount < noTexts.length - 1) {
+      noCount++;
+      noBtn.innerText = noTexts[noCount];
+      gif.src = sadGifs[noCount];
+      yesSize += 20; // تكبير أسرع لزر نعم
+      yesBtn.style.fontSize = yesSize + "px";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    card.innerHTML = `
+      <img class="gif" src="${happyGif}" />
+      <h2 style="color:#ff4d88; line-height: 1.5;">قمري، جنت متأكد راح توافقين 😌💖</h2>
+    `;
+    // انفجار القلوب
+    for (let i = 0; i < 50; i++) {
+      setTimeout(createHeart, i * 50);
+    }
+  });
+</script>
+
+</body>
+</html>
